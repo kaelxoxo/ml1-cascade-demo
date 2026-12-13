@@ -11,7 +11,8 @@ INSTALL ON ANOTHER LAPTOP (once, about 15 minutes, needs internet)
   3. Open the ml1-cascade-demo folder and double-click START_DEMO.bat.
      The first run downloads PyTorch with CUDA and TabPFN (about 3 GB) into venv\,
      fits XGBoost once (under a minute) and downloads the TabPFN v2 weights (about 100 MB).
-  Later starts take about a minute and need no internet.
+  Later starts typically take about a minute once the Python packages, fitted
+  XGBoost model, and TabPFN weights are already available locally.
 
 START
   Double-click START_DEMO.bat. Keep the black window open.
@@ -20,6 +21,14 @@ START
 
   The first run ever also downloads the TabPFN v2 weights (about 100 MB) and fits XGBoost once
   (saved in cache\, so later starts are faster). Internet is only needed for that first run.
+
+START FROM POWERSHELL
+  Run these commands from the repository folder:
+        .\START_DEMO.bat
+        .\START_DEMO.bat --port 8766 --no-browser
+  For the second command, wait for the ready message and open http://localhost:8766
+  yourself. To force CPU execution for troubleshooting, pass --cpu. A CPU run can
+  take substantially longer, especially on a deferred stop.
 
 HOW TO DEMO (about 2 minutes)
   1. Click a stop tagged "hard" (or "Random hard stop") and press Predict.
@@ -39,11 +48,12 @@ WHAT IS REAL
   run_experiment.py (a copy of the experiment script).
   This demo uses fold 1 of a stratified 10-fold split (seed 2026): 63,306 training and
   7,034 test rows. It may not be exactly the same rows as the teammate's Colab run.
-  Gate: 10% share (the share chosen in every fold of the experiment).
+  Gate: the 10th percentile of validation margins sets the cutoff. The share of
+  test rows deferred can differ from 10%. The server prints the observed share.
   Deferred stops: mean of TabPFN and XGBoost (the output chosen in 8 of 10 folds).
 
 IF SOMETHING GOES WRONG
   - "Model server not reachable" in the page: the black window was closed; start it again.
   - Very slow TabPFN (minutes): the window says no CUDA GPU was found. Plug in the charger,
     set Windows power mode to Best performance, and restart.
-  - Port in use: START_DEMO.bat --port 8766, then open http://localhost:8766
+  - Port in use: .\START_DEMO.bat --port 8766 from PowerShell.
