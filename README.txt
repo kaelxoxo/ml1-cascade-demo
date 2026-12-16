@@ -9,8 +9,9 @@ INSTALL ON ANOTHER LAPTOP (once, about 15 minutes, needs internet)
         git clone https://github.com/kaelxoxo/ml1-cascade-demo.git
      (or on the repo page: Code -> Download ZIP, then extract it)
   3. Open the ml1-cascade-demo folder and double-click START_DEMO.bat.
-     The first run downloads PyTorch with CUDA and TabPFN (about 3 GB) into venv\,
-     fits XGBoost once (under a minute) and downloads the TabPFN v2 weights (about 100 MB).
+     The first run downloads PyTorch with CUDA and TabPFN (about 3 GB) into venv\
+     and fits XGBoost once (under a minute). The TabPFN v2 weights are already in the
+     repo (weights\tabpfn-v2-classifier.ckpt, 29 MB), so no TabPFN account or download is needed.
   Later starts take about a minute and need no internet.
 
 START
@@ -18,8 +19,8 @@ START
   When it prints "Demo running at http://localhost:8765" the browser opens the demo.
   Start-up takes about a minute (dataset, XGBoost, TabPFN warm-up). Start it BEFORE your turn.
 
-  The first run ever also downloads the TabPFN v2 weights (about 100 MB) and fits XGBoost once
-  (saved in cache\, so later starts are faster). Internet is only needed for that first run.
+  The first run ever also fits XGBoost once (saved in cache\, so later starts are faster).
+  Internet is only needed for that first run (Python packages).
 
 HOW TO DEMO (about 2 minutes)
   1. Click a stop tagged "hard" (or "Random hard stop") and press Predict.
@@ -37,6 +38,8 @@ WHAT IS REAL
   Real data (OpenML 42345), real XGBoost, real TabPFN v2 (original Nature checkpoint,
   4 ensemble members), real hierarchical context: the code is imported from
   run_experiment.py (a copy of the experiment script).
+  weights\tabpfn-v2-classifier.ckpt is an unchanged copy of Prior Labs' file from
+  huggingface.co/Prior-Labs/TabPFN-v2-clf (its license is on that page).
   This demo uses fold 1 of a stratified 10-fold split (seed 2026): 63,306 training and
   7,034 test rows. It may not be exactly the same rows as the teammate's Colab run.
   Gate: 10% share (the share chosen in every fold of the experiment).

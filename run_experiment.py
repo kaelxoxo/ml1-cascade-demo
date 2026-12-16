@@ -277,13 +277,15 @@ def fit_xgb(X_fit, y_fit, X_val, y_val, n_classes, device, max_rounds):
 class TabPFNRunner:
     """Frozen TabPFN v2; fit = read a context, predict = one forward pass."""
 
-    def __init__(self, cat_idx, n_classes, device, n_estimators):
+    def __init__(self, cat_idx, n_classes, device, n_estimators, model_path=None):
         from tabpfn import TabPFNClassifier
         from tabpfn.constants import ModelVersion
         from tabpfn.model_loading import prepend_cache_path
         self.n_classes = n_classes
+        if model_path is None:                                   # TabPFN's cache dir (downloads if missing)
+            model_path = prepend_cache_path("tabpfn-v2-classifier.ckpt")
         self.clf = TabPFNClassifier.create_default_for_version(
-            ModelVersion.V2, model_path=prepend_cache_path("tabpfn-v2-classifier.ckpt"),
+            ModelVersion.V2, model_path=str(model_path),
             n_estimators=n_estimators, device=device, categorical_features_indices=cat_idx,
             random_state=SEED)
 
