@@ -9,18 +9,15 @@ INSTALL ON ANOTHER LAPTOP (once, about 15 minutes, needs internet)
         git clone https://github.com/kaelxoxo/ml1-cascade-demo.git
      (or on the repo page: Code -> Download ZIP, then extract it)
   3. Open the ml1-cascade-demo folder and double-click START_DEMO.bat.
-     The first run downloads PyTorch with CUDA and TabPFN (about 3 GB) into venv\,
-     fits XGBoost once (under a minute) and downloads the TabPFN v2 weights (about 100 MB).
-  Later starts typically take about a minute once the Python packages, fitted
-  XGBoost model, and TabPFN weights are already available locally.
+
 
 START
   Double-click START_DEMO.bat. Keep the black window open.
   When it prints "Demo running at http://localhost:8765" the browser opens the demo.
   Start-up takes about a minute (dataset, XGBoost, TabPFN warm-up). Start it BEFORE your turn.
 
-  The first run ever also downloads the TabPFN v2 weights (about 100 MB) and fits XGBoost once
-  (saved in cache\, so later starts are faster). Internet is only needed for that first run.
+  The first run ever also fits XGBoost once (saved in cache\, so later starts are faster).
+  Internet is only needed for that first run (Python packages).
 
 START FROM POWERSHELL
   Run these commands from the repository folder:
@@ -46,6 +43,8 @@ WHAT IS REAL
   Real data (OpenML 42345), real XGBoost, real TabPFN v2 (original Nature checkpoint,
   4 ensemble members), real hierarchical context: the code is imported from
   run_experiment.py (a copy of the experiment script).
+  weights\tabpfn-v2-classifier.ckpt is an unchanged copy of Prior Labs' file from
+  huggingface.co/Prior-Labs/TabPFN-v2-clf (its license is on that page).
   This demo uses fold 1 of a stratified 10-fold split (seed 2026): 63,306 training and
   7,034 test rows. It may not be exactly the same rows as the teammate's Colab run.
   Gate: the 10th percentile of validation margins sets the cutoff. The share of

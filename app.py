@@ -40,6 +40,7 @@ import run_experiment as R  # noqa: E402  (a copy of ML1_Experiment/run_experime
 ARFF = HERE / "data" / "Traffic_violations.arff"
 CACHE = HERE / "cache"
 STATIC = HERE / "static"
+WEIGHTS = HERE / "weights" / "tabpfn-v2-classifier.ckpt"
 K, N_FOLDS, FOLD, SHARE, N_EST = 10_000, 10, 0, 0.10, 4
 HIER = [c for pair in R.PAIRS for c in pair]          # Charge, Description, Driver.State, Driver.City, Make, Model
 
@@ -72,9 +73,11 @@ class Cascade:
         p_te = self.xgb.predict_proba(self.Xenc[te])
         self.def_te = R.margin(p_te) < self.tau
         R.log(f"Gate tau = {self.tau:.4f}; {self.def_te.mean():.1%} of the {len(te):,} test rows are deferred")
-        R.log("Loading TabPFN v2 (downloads about 100 MB the first time) ...")
+        # The v2 checkpoint ships with the repo (weights/); without it TabPFN downloads it (29 MB).
+        ckpt = WEIGHTS if WEIGHTS.exists() else None
+        R.log("Loading TabPFN v2 from " + ("weights/" if ckpt else "TabPFN's cache (downloads 29 MB the first time)") + " ...")
         self.runner = R.TabPFNRunner([j for j, c in enumerate(self.cols) if c not in R.NUMERIC],
-                                     self.nc, device, N_EST)
+                                     self.nc, device, N_EST, model_path=ckpt)
         self.hc = R.HierContext(self.Xenc, self.cols, tr, K, R.SEED + 11 * FOLD)
         self.ctx_rand = R.stratified_sample(tr, y, K, np.random.default_rng(R.SEED + 1000 * FOLD))
         self.lock = threading.Lock()
